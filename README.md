@@ -20,7 +20,7 @@
 ## Стек технологий
 
 - **Backend:** Go `1.27`, [Gin](https://github.com/gin-gonic/gin), [GORM](https://gorm.io/) + MySQL driver, `golang-jwt/jwt/v5`, `golang.org/x/crypto/bcrypt`, `gin-contrib/cors`.
-- **Frontend:** Vanilla JavaScript (ES Modules), HTML5, CSS3 (дизайн-система в `DESIGN-figma.md`), [Vite 8](https://vite.dev/), [Three.js](https://threejs.org/).
+- **Frontend:** Vanilla JavaScript (ES Modules), HTML5, CSS3, [Vite 8](https://vite.dev/), [Three.js](https://threejs.org/).
 - **Database:** MySQL 8+.
 
 ---
