@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранные десерты — SweetShop 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <!-- Sticky Monochrome Top Nav -->
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Основная навигация">
+                <a href="/index.html" class="nav-link">3D-Витрина</a>
+                <a href="/catalog.html" class="nav-link">Каталог</a>
+                <a href="/index.html#order-section" class="nav-link">Заказ</a>
+                <a href="/profile.html" class="nav-link">Мои заказы</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a id="user-badge" href="/profile.html" class="user-badge nav-auth-desktop">Профиль</a>
+                <a href="/favorites.html" class="nav-favorites-link active" aria-label="Избранные десерты">
+                    <span class="nav-favorites-heart" aria-hidden="true">♥</span>
+                    <span class="nav-favorites-label">Избранное</span>
+                    <span class="fav-count-pill" data-favorites-count>0</span>
+                </a>
+                <button id="nav-toggle" class="button-icon-circular nav-hamburger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay (< 960px) -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay hidden" aria-hidden="true">
+        <div class="mobile-nav-list">
+            <a href="/index.html" class="mobile-nav-link">3D-Витрина</a>
+            <a href="/catalog.html" class="mobile-nav-link">Каталог</a>
+            <a href="/favorites.html" class="mobile-nav-link">Избранное (<span data-favorites-count>0</span>)</a>
+            <a href="/profile.html" class="mobile-nav-link">Личный кабинет</a>
+        </div>
+        <div class="mobile-nav-footer">
+            <a href="/catalog.html" class="button-primary">Перейти в каталог</a>
+        </div>
+    </div>
+
+    <main class="container page-main">
+        <!-- Editorial Header on White Canvas -->
+        <section class="subpage-hero">
+            <span class="eyebrow">Сохранённая подборка</span>
+            <div class="section-header" style="margin-bottom: 0; align-items: center;">
+                <div class="section-header-copy">
+                    <h1 class="display-lg">Избранные десерты</h1>
+                    <p class="subhead">
+                        Ваша персональная коллекция тортов и пирожных — вернитесь к ней в любой момент, чтобы оформить заказ.
+                    </p>
+                </div>
+                <button type="button" id="clear-favorites-btn" class="button-secondary hidden">
+                    Очистить список
+                </button>
+            </div>
+        </section>
+
+        <!-- Pastel Pink Color-Block Section -->
+        <section class="color-block-section color-block-section--pink" aria-label="Список избранных десертов">
+            <div class="favorites-toolbar" id="favorites-toolbar">
+                <div class="favorites-search-row">
+                    <div class="favorites-search-field">
+                        <label for="favorites-search" class="caption" style="display: block; margin-bottom: 8px;">Быстрый поиск по названию</label>
+                        <input
+                            type="search"
+                            id="favorites-search"
+                            class="favorites-search-input"
+                            placeholder="Например: клубничный, макаронс, фисташка..."
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="caption" id="favorites-summary">Сохранено: 0</div>
+                </div>
+
+                <div class="pricing-tabs" id="favorites-category-tabs" role="tablist" aria-label="Фильтр по категориям"></div>
+            </div>
+
+            <!-- Adaptive Grid of Saved Favorites -->
+            <div id="favorites-grid" class="products-grid"></div>
+
+            <!-- Empty State -->
+            <div id="favorites-empty" class="favorites-empty-card hidden">
+                <span class="favorites-empty-icon" aria-hidden="true">♡</span>
+                <h2 class="headline" id="empty-state-title">В избранном пока пусто</h2>
+                <p class="body-text" id="empty-state-desc">
+                    Отмечайте понравившиеся торты и пирожные кнопкой сердца на витрине или в категориях — они появятся здесь и сохранятся после перезагрузки.
+                </p>
+                <div class="hero-cta-row">
+                    <a href="/catalog.html" class="button-primary">Перейти в каталог</a>
+                    <button type="button" id="reset-filters-btn" class="button-secondary hidden">Сбросить фильтры</button>
+                    <a href="/index.html#catalog-section" id="empty-home-link" class="button-secondary">На 3D-витрину</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Editorial Monochrome Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <div class="footer-wordmark">SweetShop</div>
+                <p class="body-sm">
+                    Авторская кондитерская с интерактивной 3D-витриной. Натуральные десерты под заказ.
+                </p>
+                <span class="caption">Ежедневно · 09:00 — 21:00</span>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Витрина</h4>
+                <a href="/index.html#catalog-section" class="footer-link">Готовые торты</a>
+                <a href="/catalog.html" class="footer-link">Все категории</a>
+                <a href="/favorites.html" class="footer-link">Избранные десерты</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Кондитерская</h4>
+                <a href="/index.html#about-section" class="footer-link">О философии</a>
+                <a href="/index.html#fillings-section" class="footer-link">Карта начинок</a>
+                <a href="/index.html#order-section" class="footer-link">Индивидуальный заказ</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Аккаунт</h4>
+                <a href="/auth.html" class="footer-link">Войти или зарегистрироваться</a>
+                <a href="/profile.html" class="footer-link">Личный кабинет и заказы</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="caption">© 2026 SweetShop 3D · Все права защищены</span>
+            <span class="caption">Monochrome Editorial · Pastel Blocks</span>
+        </div>
+    </footer>
+
+    <script type="module" src="./src/pages/favorites.js"></script>
+</body>
+</html>

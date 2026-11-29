@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — SweetShop 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+            <div class="nav-actions">
+                <a href="/favorites.html" class="nav-favorites-link" aria-label="Избранные десерты">
+                    <span class="nav-favorites-heart" aria-hidden="true">♥</span>
+                    <span class="nav-favorites-label">Избранное</span>
+                    <span class="fav-count-pill" data-favorites-count>0</span>
+                </a>
+                <a href="/index.html" class="button-secondary button-sm">← Назад на витрину</a>
+                <button id="logout-btn" class="btn-logout button-sm">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <div class="subpage-hero">
+            <span class="eyebrow">Профиль</span>
+            <h1 class="display-lg">Личный кабинет</h1>
+        </div>
+
+        <section class="profile-grid">
+            <div class="form-card">
+                <div class="card-header" style="margin-bottom: 20px;">
+                    <h2 class="headline">Мои личные данные</h2>
+                    <span id="profile-role-badge" class="user-badge">Роль</span>
+                </div>
+                <form id="profile-form" class="product-form">
+                    <div class="form-group">
+                        <label>Логин (login)</label>
+                        <input type="text" id="prof-login" disabled style="background-color: var(--color-surface-soft); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-fio">ФИО (fio)</label>
+                        <input type="text" id="prof-fio" required maxlength="200">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prof-tel">Телефон (tel)</label>
+                            <input type="tel" id="prof-tel" required maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-email">Email</label>
+                            <input type="email" id="prof-email" required maxlength="250">
+                        </div>
+                    </div>
+                    <button type="submit" class="button-primary">Сохранить изменения</button>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <div class="card-header" style="align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                    <h2 class="headline">История заказов</h2>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="date" id="my-orders-date" class="form-select" style="min-height: 40px; padding: 6px 12px; font-size: 16px;">
+                        <button id="reset-my-date" class="button-secondary button-sm">Все дни</button>
+                    </div>
+                </div>
+                <div id="my-purchases-list" class="cart-items-list"></div>
+            </div>
+        </section>
+
+        <section id="seller-products-section" class="form-card hidden" style="margin-top: 32px;">
+            <h2 class="headline" style="margin-bottom: 16px;">Мои опубликованные десерты</h2>
+            <div id="my-products-list" class="cart-items-list"></div>
+        </section>
+
+        <section id="admin-section" class="admin-panel hidden" style="margin-top: 32px;">
+            <span class="caption" style="display: block; margin-bottom: 8px;">Администрирование</span>
+            <h2 class="display-lg" style="margin-bottom: 24px;">Панель администратора</h2>
+
+            <div style="margin-top: 24px;">
+                <div class="card-header" style="align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+                    <h3 class="headline">Все заказы магазина</h3>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="admin-order-buyer-filter" placeholder="Фильтр по логину / ФИО..." class="form-select" style="min-height: 40px; padding: 6px 12px; font-size: 16px; width: auto;">
+                        <input type="date" id="admin-orders-date" class="form-select" style="min-height: 40px; padding: 6px 12px; font-size: 16px; width: auto;">
+                        <button id="reset-admin-date" class="button-secondary button-sm">Сбросить</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>№ Заказа</th>
+                                <th>Дата и время</th>
+                                <th>Покупатель (Логин / ФИО / Тел)</th>
+                                <th>Десерт</th>
+                                <th>Кол-во</th>
+                                <th>Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-purchases-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./src/pages/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и Регистрация — SweetShop 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+            <a href="/index.html" class="button-secondary button-sm">← Назад на витрину</a>
+        </div>
+    </header>
+
+    <main class="container auth-page-wrapper">
+        <div class="modal-box">
+            <span class="caption" style="display: block; margin-bottom: 12px;">Аккаунт SweetShop</span>
+            <div class="modal-tabs">
+                <button id="tab-register" class="tab-btn">Регистрация</button>
+                <button id="tab-login" class="tab-btn active">Вход</button>
+            </div>
+
+            <div id="auth-error" class="auth-error hidden"></div>
+
+            <form id="login-form" class="product-form">
+                <div class="form-group">
+                    <label for="login-input">Логин или Email</label>
+                    <input type="text" id="login-input" required maxlength="250" autocomplete="username" placeholder="Например: YaRcOO">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" required maxlength="72" autocomplete="current-password" placeholder="Введите пароль">
+                </div>
+                <button type="submit" class="button-primary">Войти в аккаунт</button>
+            </form>
+
+            <form id="register-form" class="product-form hidden">
+                <div class="form-group">
+                    <label for="reg-login">Логин (login)</label>
+                    <input type="text" id="reg-login" required maxlength="50" autocomplete="username" placeholder="Придумайте логин">
+                </div>
+                <div class="form-group">
+                    <label for="reg-fio">ФИО (fio)</label>
+                    <input type="text" id="reg-fio" required maxlength="200" autocomplete="name" placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-tel">Телефон (tel)</label>
+                        <input type="tel" id="reg-tel" required maxlength="20" autocomplete="tel" placeholder="8(999)123-45-67">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required maxlength="250" autocomplete="email" placeholder="mail@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Минимум 8 символов">
+                </div>
+                <div class="form-group">
+                    <label for="reg-role">Роль</label>
+                    <select id="reg-role" class="form-select">
+                        <option value="user">Покупатель (покупка десертов)</option>
+                        <option value="seller">Продавец-кондитер (размещение десертов)</option>
+                    </select>
+                </div>
+                <button type="submit" class="button-primary">Создать аккаунт</button>
+            </form>
+        </div>
+    </main>
+
+    <script type="module" src="./src/pages/auth.js"></script>
+</body>
+</html>

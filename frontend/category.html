@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категория десертов — SweetShop 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Навигация">
+                <a href="/index.html" class="nav-link">3D-Витрина</a>
+                <a href="/catalog.html" class="nav-link active">Каталог</a>
+                <a href="/profile.html" class="nav-link">Мои заказы</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form id="cat-search-form" class="search-bar">
+                    <input type="text" id="cat-search-input" placeholder="Поиск...">
+                    <button type="submit" aria-label="Найти">→</button>
+                </form>
+                <a href="/favorites.html" class="nav-favorites-link" aria-label="Избранные десерты">
+                    <span class="nav-favorites-heart" aria-hidden="true">♥</span>
+                    <span class="nav-favorites-label">Избранное</span>
+                    <span class="fav-count-pill" data-favorites-count>0</span>
+                </a>
+                <a id="user-badge" href="/profile.html" class="user-badge">Профиль</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <div class="category-top-bar">
+            <a href="/catalog.html" class="catalog-breadcrumb">Каталог</a>
+            <h1 id="category-title" class="display-lg">Торты</h1>
+        </div>
+
+        <div class="category-layout">
+            <aside class="filters-sidebar">
+                <div class="filter-block">
+                    <h2 class="filter-heading">Фильтры</h2>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="filter-discount">
+                        <span>Скидки и акции</span>
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="filter-big-weight">
+                        <span>Большой вес (от 1 кг)</span>
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="filter-3d">
+                        <span>С 3D-моделью</span>
+                    </label>
+                </div>
+
+                <div class="filter-block">
+                    <h2 class="filter-heading">Сортировка</h2>
+                    <div class="price-sort-label" id="price-sort-toggle">
+                        Цена, ₽ <span id="sort-arrow">▲</span>
+                    </div>
+                    <div class="price-range-inputs">
+                        <input type="number" id="min-price" value="0" min="0">
+                        <span>до</span>
+                        <input type="number" id="max-price" value="10000" min="0">
+                    </div>
+
+                    <label class="checkbox-row" style="margin-top: 8px;">
+                        <input type="checkbox" id="sort-newest">
+                        <span>Новинки</span>
+                    </label>
+                </div>
+
+                <div class="filter-block">
+                    <h2 class="filter-heading">Категория</h2>
+                    <select id="category-switcher" class="form-select">
+                        <option value="all">Все десерты</option>
+                        <option value="cakes">Торты</option>
+                        <option value="eclairs">Эклеры и профитроли</option>
+                        <option value="macarons">Макаронс</option>
+                        <option value="cheesecakes">Чизкейки</option>
+                        <option value="cupcakes">Капкейки и маффины</option>
+                        <option value="tarts">Тарталетки</option>
+                        <option value="mousse">Муссовые пирожные</option>
+                        <option value="rolls">Рулеты и штрудели</option>
+                        <option value="chocolate">Ручной шоколад</option>
+                    </select>
+                </div>
+            </aside>
+
+            <section class="category-products-area">
+                <div id="category-products-grid" class="periph-products-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="./src/pages/category.js"></script>
+</body>
+</html>

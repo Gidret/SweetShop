@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Десерт — SweetShop 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <!-- Sticky Monochrome Top Nav -->
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Основная навигация">
+                <a href="/index.html" class="nav-link">3D-Витрина</a>
+                <a href="/catalog.html" class="nav-link">Каталог</a>
+                <a href="/profile.html" class="nav-link">Мои заказы</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a id="user-badge" href="/profile.html" class="user-badge nav-auth-desktop">Гость</a>
+                <a href="/favorites.html" class="nav-favorites-link" aria-label="Избранные десерты">
+                    <span class="nav-favorites-heart" aria-hidden="true">♥</span>
+                    <span class="nav-favorites-label">Избранное</span>
+                    <span class="fav-count-pill" data-favorites-count>0</span>
+                </a>
+                <a id="open-auth-link" href="/auth.html" class="button-secondary button-sm nav-auth-desktop">Войти</a>
+                <button id="logout-btn" class="btn-logout button-sm hidden">Выйти</button>
+                <button id="nav-toggle" class="button-icon-circular nav-hamburger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay (< 960px) -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay hidden" aria-hidden="true">
+        <div class="mobile-nav-list">
+            <a href="/index.html" class="mobile-nav-link">3D-Витрина</a>
+            <a href="/catalog.html" class="mobile-nav-link">Каталог</a>
+            <a href="/favorites.html" class="mobile-nav-link">Избранное (<span data-favorites-count>0</span>)</a>
+            <a href="/profile.html" class="mobile-nav-link">Личный кабинет</a>
+        </div>
+        <div class="mobile-nav-footer">
+            <a id="mobile-auth-link" href="/auth.html" class="button-secondary">Войти / Регистрация</a>
+            <a href="/catalog.html" class="button-primary">Все десерты</a>
+        </div>
+    </div>
+
+    <main class="container page-main">
+        <!-- Breadcrumbs -->
+        <nav class="product-breadcrumbs" aria-label="Хлебные крошки">
+            <a href="/index.html" class="caption">Главная</a>
+            <span class="caption" aria-hidden="true">/</span>
+            <a href="/catalog.html" class="caption">Каталог</a>
+            <span class="caption" aria-hidden="true">/</span>
+            <a id="crumb-category" href="/category.html?cat=cakes" class="caption">Торты</a>
+            <span class="caption" aria-hidden="true">/</span>
+            <span id="crumb-title" class="caption">Загрузка...</span>
+        </nav>
+
+        <!-- Top 2-Column Block: Gallery Left + Buy Controls & Specs Right -->
+        <section class="product-detail-top" aria-label="Информация о десерте">
+            <!-- Left: Gallery Slider -->
+            <div class="product-gallery">
+                <div class="gallery-stage">
+                    <img id="gallery-main-img" src="" alt="" class="gallery-main-img">
+                    <button type="button" id="gallery-prev" class="button-icon-circular gallery-arrow gallery-arrow--prev" aria-label="Предыдущее фото">←</button>
+                    <button type="button" id="gallery-next" class="button-icon-circular gallery-arrow gallery-arrow--next" aria-label="Следующее фото">→</button>
+                </div>
+                <div id="gallery-indicators" class="gallery-indicators" role="tablist" aria-label="Слайды фотографий"></div>
+            </div>
+
+            <!-- Right: Title, Price, Stock, Quantity Stepper, Buy & Favorite, Specs -->
+            <div class="product-buy-column">
+                <span id="product-category-eyebrow" class="eyebrow">Авторский десерт</span>
+                <h1 id="product-title" class="display-lg">Загрузка...</h1>
+
+                <div class="product-price-row">
+                    <span id="product-price" class="product-current-price">0 ₽</span>
+                    <span id="product-old-price" class="product-old-price hidden"></span>
+                </div>
+
+                <div class="stock-status">
+                    <span class="stock-dot" aria-hidden="true"></span>
+                    <span class="body-sm" style="font-weight: 480;">В наличии · свежая сборка</span>
+                </div>
+
+                <div class="product-purchase-controls">
+                    <div class="qty-stepper" role="group" aria-label="Количество">
+                        <button type="button" id="qty-minus" class="qty-btn" aria-label="Уменьшить количество">−</button>
+                        <span id="qty-value" class="qty-value">1</span>
+                        <button type="button" id="qty-plus" class="qty-btn" aria-label="Увеличить количество">+</button>
+                    </div>
+
+                    <button type="button" id="add-to-cart-btn" class="button-primary product-add-cart-btn">
+                        Добавить в корзину
+                    </button>
+
+                    <div id="product-fav-slot"></div>
+                </div>
+
+                <div id="cart-feedback" class="form-status hidden"></div>
+
+                <p id="product-short-desc" class="body-text"></p>
+
+                <dl class="product-specs-list">
+                    <div class="product-spec-row">
+                        <dt class="caption">Вес</dt>
+                        <dd id="spec-weight" class="body-sm" style="font-weight: 480;">—</dd>
+                    </div>
+                    <div class="product-spec-row">
+                        <dt class="caption">Порций</dt>
+                        <dd id="spec-servings" class="body-sm" style="font-weight: 480;">—</dd>
+                    </div>
+                    <div class="product-spec-row">
+                        <dt class="caption">Производитель</dt>
+                        <dd id="spec-manufacturer" class="body-sm" style="font-weight: 480;">—</dd>
+                    </div>
+                    <div class="product-spec-row">
+                        <dt class="caption">Артикул</dt>
+                        <dd id="spec-sku" class="body-sm" style="font-weight: 480;">—</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Middle Tabs Section (Exactly 3 Tabs: Описание, Отзывы (N), Состав) -->
+        <section class="page-section" aria-label="Подробности о товаре">
+            <div class="color-block-section color-block-section--cream">
+                <div class="pricing-tabs product-tabs-bar" role="tablist" aria-label="Разделы описания">
+                    <button type="button" class="pricing-tab is-selected" data-tab="description" role="tab" aria-selected="true">Описание</button>
+                    <button type="button" class="pricing-tab" data-tab="reviews" role="tab" aria-selected="false" id="tab-reviews-btn">Отзывы (3)</button>
+                    <button type="button" class="pricing-tab" data-tab="composition" role="tab" aria-selected="false">Состав</button>
+                </div>
+
+                <!-- Tab 1: Описание (Storage/Serving + КБЖУ) -->
+                <div id="panel-description" class="product-tab-panel is-active" role="tabpanel">
+                    <div class="tab-description-grid">
+                        <div class="tab-white-card">
+                            <span class="caption">Хранение и подача</span>
+                            <h2 class="headline" style="margin-top: 8px; margin-bottom: 12px;">Рекомендации шеф-кондитера</h2>
+                            <p id="tab-full-description" class="body-text" style="margin-bottom: 16px;"></p>
+                            <ul class="storage-tips-list">
+                                <li class="body-sm">Хранить в холодильнике при температуре от +2 °C до +6 °C не более 48 часов с момента сборки.</li>
+                                <li class="body-sm">Достать из холодильника за 15–20 минут до подачи, чтобы мусс и сливочный крем раскрыли вкус.</li>
+                                <li class="body-sm">Нарезать тёплым сухим ножом для ровного среза каждого слоя.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-white-card">
+                            <span class="caption">Пищевая ценность на 100 г</span>
+                            <h2 class="headline" style="margin-top: 8px; margin-bottom: 16px;">КБЖУ</h2>
+                            <div class="kbzhu-grid">
+                                <div class="kbzhu-tile">
+                                    <span class="caption">Белки</span>
+                                    <strong id="kbzhu-protein" class="headline">—</strong>
+                                </div>
+                                <div class="kbzhu-tile">
+                                    <span class="caption">Жиры</span>
+                                    <strong id="kbzhu-fat" class="headline">—</strong>
+                                </div>
+                                <div class="kbzhu-tile">
+                                    <span class="caption">Углеводы</span>
+                                    <strong id="kbzhu-carbs" class="headline">—</strong>
+                                </div>
+                                <div class="kbzhu-tile">
+                                    <span class="caption">Калорийность</span>
+                                    <strong id="kbzhu-kcal" class="headline">—</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Отзывы (N) -->
+                <div id="panel-reviews" class="product-tab-panel hidden" role="tabpanel">
+                    <div id="product-reviews-list" class="reviews-grid"></div>
+                </div>
+
+                <!-- Tab 3: Состав -->
+                <div id="panel-composition" class="product-tab-panel hidden" role="tabpanel">
+                    <div class="tab-white-card" style="max-width: 780px;">
+                        <span class="caption">Натуральные ингредиенты</span>
+                        <h2 class="headline" style="margin-top: 8px; margin-bottom: 16px;">Полный состав десерта</h2>
+                        <ul id="product-composition-list" class="storage-tips-list"></ul>
+                        <p class="caption" style="margin-top: 20px;">
+                            Возможные аллергены: молочные белки, лактоза, яичный белок, пшеничный глютен, следы орехов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Block: 4 Similar Products -->
+        <section class="page-section" aria-label="Похожие товары">
+            <div class="section-header">
+                <div class="section-header-copy">
+                    <span class="eyebrow">Дополните выбор</span>
+                    <h2 class="display-lg">Похожие товары</h2>
+                </div>
+                <a href="/catalog.html" class="button-secondary">Весь каталог →</a>
+            </div>
+
+            <div id="similar-products-grid" class="similar-products-grid"></div>
+        </section>
+    </main>
+
+    <!-- Editorial Monochrome Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <div class="footer-wordmark">SweetShop</div>
+                <p class="body-sm">
+                    Авторская кондитерская с интерактивной 3D-витриной. Натуральные десерты под заказ.
+                </p>
+                <span class="caption">Ежедневно · 09:00 — 21:00</span>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Витрина</h4>
+                <a href="/index.html#catalog-section" class="footer-link">Готовые торты</a>
+                <a href="/catalog.html" class="footer-link">Все категории</a>
+                <a href="/favorites.html" class="footer-link">Избранные десерты</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Кондитерская</h4>
+                <a href="/index.html#about-section" class="footer-link">О философии</a>
+                <a href="/index.html#fillings-section" class="footer-link">Карта начинок</a>
+                <a href="/index.html#order-section" class="footer-link">Индивидуальный заказ</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Аккаунт</h4>
+                <a href="/auth.html" class="footer-link">Войти или зарегистрироваться</a>
+                <a href="/profile.html" class="footer-link">Личный кабинет и заказы</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="caption">© 2026 SweetShop 3D · Все права защищены</span>
+            <span class="caption">Monochrome Editorial · Pastel Blocks</span>
+        </div>
+    </footer>
+
+    <script type="module" src="./src/pages/product.js"></script>
+</body>
+</html>

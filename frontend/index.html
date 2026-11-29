@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweetShop 3D — Авторская кондитерская</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <!-- Sticky Monochrome Top Nav -->
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Основная навигация">
+                <a href="/catalog.html" class="nav-link">Весь каталог</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <a id="user-badge" href="/profile.html" class="user-badge nav-auth-desktop" title="Личный кабинет">Гость</a>
+                <a id="open-auth-link" href="/auth.html" class="button-secondary button-sm nav-auth-desktop">Войти</a>
+                <a href="/favorites.html" class="nav-favorites-link" aria-label="Избранные десерты">
+                    <span class="nav-favorites-heart" aria-hidden="true">♥</span>
+                    <span class="nav-favorites-label">Избранное</span>
+                    <span class="fav-count-pill" data-favorites-count>0</span>
+                </a>
+                <button id="cart-toggle-btn" class="button-primary button-sm">
+                    Корзина (<span id="cart-count">0</span>)
+                </button>
+                <button id="logout-btn" class="btn-logout button-sm hidden">Выйти</button>
+                <button id="nav-toggle" class="button-icon-circular nav-hamburger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay (< 960px) -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay hidden" aria-hidden="true">
+        <div class="mobile-nav-list">
+            <a href="#catalog-section" class="mobile-nav-link">Каталог тортов</a>
+            <a href="#about-section" class="mobile-nav-link">О нас</a>
+            <a href="#fillings-section" class="mobile-nav-link">Начинки</a>
+            <a href="#reviews-section" class="mobile-nav-link">Отзывы</a>
+            <a href="#order-section" class="mobile-nav-link">Форма заказа</a>
+            <a href="/catalog.html" class="mobile-nav-link">Категории</a>
+            <a href="/favorites.html" class="mobile-nav-link">Избранное (<span data-favorites-count>0</span>)</a>
+            <a href="/profile.html" class="mobile-nav-link">Личный кабинет</a>
+        </div>
+        <div class="mobile-nav-footer">
+            <a id="mobile-auth-link" href="/auth.html" class="button-secondary">Войти / Регистрация</a>
+            <a href="#order-section" class="button-primary mobile-nav-close-link">Заказать 3D-торт</a>
+        </div>
+    </div>
+
+    <!-- Full-Viewport Interactive 3D Hero -->
+    <section id="hero" class="hero" aria-label="Главный экран с 3D-тортом">
+        <div id="canvas-container" class="hero-canvas-stage"></div>
+
+        <div class="container hero-content-wrap">
+            <div class="hero-editorial">
+                <h1 class="display-xl">Торты, которые хочется разглядывать</h1>
+
+                <p id="selected-desc" class="body-lg hero-description">
+                    Чистые ингредиенты, выверенные пропорции и живой 3D-просмотр каждого десерта перед заказом. Покрутите торт и выберите идеальную палитру.
+                </p>
+
+                <!-- Pastel 3D Glaze Switcher -->
+                <div class="hero-preset-bar" id="hero-preset-bar" role="group" aria-label="Выбор палитры 3D-торта">
+                    <button type="button" class="preset-pill is-active" data-preset="berry">
+                        <span class="preset-swatch" style="background-color: var(--block-pink);"></span>
+                        Клубника
+                    </button>
+                    <button type="button" class="preset-pill" data-preset="lilac">
+                        <span class="preset-swatch" style="background-color: var(--block-lilac);"></span>
+                        Лаванда
+                    </button>
+                    <button type="button" class="preset-pill" data-preset="pistachio">
+                        <span class="preset-swatch" style="background-color: var(--block-lime);"></span>
+                        Фисташка
+                    </button>
+                    <button type="button" class="preset-pill" data-preset="coral">
+                        <span class="preset-swatch" style="background-color: var(--block-coral);"></span>
+                        Персик
+                    </button>
+                </div>
+
+                <!-- Primary + Secondary Pill Pair -->
+                <div class="hero-cta-row">
+                    <a href="#catalog-section" class="button-primary">Выбрать в каталоге</a>
+                    <a href="#order-section" class="button-secondary">Заказать свой торт</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-3d-hint caption">Крутите торт мышкой или пальцем</div>
+    </section>
+
+    <!-- Monochrome Marquee Strip -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">Натуральные сливки 33%</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Бельгийский шоколад</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Интерактивное 3D-превью</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Сборка к точному часу</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Без искусственных красителей</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Натуральные сливки 33%</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Бельгийский шоколад</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Интерактивное 3D-превью</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Сборка к точному часу</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Без искусственных красителей</span>
+            <span class="marquee-item">Натуральные сливки 33%</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Бельгийский шоколад</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Интерактивное 3D-превью</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Сборка к точному часу</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Без искусственных красителей</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Натуральные сливки 33%</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Бельгийский шоколад</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Интерактивное 3D-превью</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Сборка к точному часу</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Без искусственных красителей</span>
+        </div>
+    </div>
+
+    <main class="page-main">
+
+        <!-- 01. Каталог тортов — Cream Color Block -->
+        <section id="catalog-section" class="container page-section" data-reveal>
+            <div class="color-block-section color-block-section--cream">
+                <div class="section-header">
+                    <div class="section-header-copy">
+                        <span class="eyebrow">01 · Витрина кондитерской</span>
+                        <h2 class="display-lg">Каталог тортов</h2>
+                        <p class="subhead">
+                            Нажмите на любую карточку, чтобы примерить десерт на 3D-сцене сверху, или сразу добавьте его в корзину.
+                        </p>
+                    </div>
+                    <a href="/catalog.html" class="button-secondary button-secondary--borderless">Все категории →</a>
+                </div>
+
+                <!-- Cart Panel (Hidden by default, toggled from top-nav) -->
+                <div id="cart-panel" class="cart-card hidden">
+                    <div class="cart-header">
+                        <h3 class="headline">Ваша корзина</h3>
+                        <div id="cart-total" class="cart-total">Итого: 0 ₽</div>
+                    </div>
+                    <div id="cart-items" class="cart-items-list"></div>
+                    <div style="margin-top: 20px;">
+                        <button id="checkout-btn" class="button-primary">Оформить заказ</button>
+                    </div>
+
+                    <div class="cart-purchases-block">
+                        <h4 class="caption" style="margin-bottom: 12px;">История ваших покупок</h4>
+                        <div id="purchases-list" class="cart-items-list"></div>
+                    </div>
+                </div>
+
+                <!-- Live Products Grid -->
+                <div id="products-grid" class="products-grid"></div>
+
+                <!-- Seller / Admin Product Creation Panel -->
+                <section id="seller-panel" class="form-card hidden" style="margin-top: 32px;">
+                    <span class="caption" style="display: block; margin-bottom: 8px;">Кабинет кондитера</span>
+                    <h3 class="headline" style="margin-bottom: 20px;">Добавить десерт на витрину</h3>
+                    <form id="add-product-form" class="product-form">
+                        <div class="form-group">
+                            <label for="title">Название десерта</label>
+                            <input type="text" id="title" required maxlength="250" placeholder="Например: Черничный чизкейк">
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Описание</label>
+                            <input type="text" id="description" required maxlength="5000" placeholder="Сливочный сыр и лесная черника">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="price">Цена (₽)</label>
+                                <input type="number" id="price" required min="1" max="1000000" step="0.01" placeholder="1900">
+                            </div>
+                            <div class="form-group">
+                                <label for="weight_grams">Вес (г)</label>
+                                <input type="number" id="weight_grams" required min="1" max="100000" placeholder="950">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="model_file">3D-модель торта (.glb / .gltf) — необязательно</label>
+                            <input type="file" id="model_file" accept=".glb,.gltf">
+                        </div>
+                        <button type="submit" class="button-primary">Опубликовать десерт</button>
+                    </form>
+                </section>
+            </div>
+        </section>
+
+        <!-- 02. О нас — White Canvas Editorial Section -->
+        <section id="about-section" class="container page-section" data-reveal>
+            <div class="about-grid">
+                <div class="section-header-copy">
+                    <span class="eyebrow">02 · О нас</span>
+                    <h2 class="display-lg">Мастерство без лишнего шума</h2>
+                    <p class="subhead">
+                        Мы выпекаем торты небольшими партиями каждый день. Никакого маргарина, тяжёлых мастичных панцирей и шаблонных украшений — только живые текстуры крема, ягодные конфи и прозрачный состав.
+                    </p>
+                    <div class="hero-cta-row" style="margin-top: 12px;">
+                        <a href="#fillings-section" class="button-primary">Изучить начинки</a>
+                        <a href="#order-section" class="button-secondary">Связаться с шефом</a>
+                    </div>
+                </div>
+
+                <div class="about-tiles-grid">
+                    <div class="feature-illustration-tile">
+                        <span class="eyebrow">Ингредиенты</span>
+                        <div>
+                            <div class="tile-stat">100%</div>
+                            <p class="body-sm" style="margin-top: 8px;">Фермерские сливки, пюре свежих ягод и шоколад Callebaut</p>
+                        </div>
+                    </div>
+                    <div class="feature-illustration-tile">
+                        <span class="eyebrow">Срок сборки</span>
+                        <div>
+                            <div class="tile-stat">24 ч</div>
+                            <p class="body-sm" style="margin-top: 8px;">От подтверждения заказа до доставки в охлаждённом боксе</p>
+                        </div>
+                    </div>
+                    <div class="feature-illustration-tile">
+                        <span class="eyebrow">3D-контроль</span>
+                        <div>
+                            <div class="tile-stat">360°</div>
+                            <p class="body-sm" style="margin-top: 8px;">Интерактивная визуализация каждого торта на вашей стороне экрана</p>
+                        </div>
+                    </div>
+                    <div class="feature-illustration-tile">
+                        <span class="eyebrow">Рейтинг</span>
+                        <div>
+                            <div class="tile-stat">4.9</div>
+                            <p class="body-sm" style="margin-top: 8px;">Средняя оценка по отзывам более 1 200 праздников</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Начинки — Mint Color Block -->
+        <section id="fillings-section" class="container page-section" data-reveal>
+            <div class="color-block-section color-block-section--mint">
+                <div class="poster-intro">
+                    <span class="eyebrow">03 · Начинки</span>
+                    <h2 class="display-lg">Сбалансированные сочетания внутри</h2>
+                    <p class="subhead">
+                        Выберите вкус, чтобы увидеть разрез слоёв и примерить его пастельную глазурь на 3D-торте.
+                    </p>
+                </div>
+
+                <div class="pricing-tabs" id="fillings-tabs" role="tablist" aria-label="Выбор начинки" style="margin-bottom: 32px;">
+                    <button type="button" class="pricing-tab is-selected" data-filling="berry">Клубника и базилик</button>
+                    <button type="button" class="pricing-tab" data-filling="pistachio">Фисташка и малина</button>
+                    <button type="button" class="pricing-tab" data-filling="lilac">Лаванда и черника</button>
+                    <button type="button" class="pricing-tab" data-filling="coral">Персик и маракуйя</button>
+                </div>
+
+                <div class="fillings-layout">
+                    <div class="filling-detail-card">
+                        <div>
+                            <span class="caption" id="filling-tag">Хит витрины</span>
+                            <h3 class="headline" id="filling-name" style="margin-top: 8px;">Клубника и базилик</h3>
+                            <p class="body-text" id="filling-summary" style="margin-top: 12px;">
+                                Лёгкий ванильный бисквит, воздушный сливочный мусс на маскарпоне и яркое конфи из садовой клубники со свежей нотой базилика.
+                            </p>
+                        </div>
+
+                        <div class="filling-specs">
+                            <div>
+                                <span class="caption">Сладость</span>
+                                <div class="body-lg" id="filling-sweetness" style="font-weight: 540; margin-top: 4px;">Умеренная · 4/10</div>
+                            </div>
+                            <div>
+                                <span class="caption">Рекомендуемый вес</span>
+                                <div class="body-lg" id="filling-weight" style="font-weight: 540; margin-top: 4px;">От 1.2 кг (6–8 порций)</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="button" id="preview-filling-3d" class="button-primary">Примерить эту палитру в 3D ↑</button>
+                        </div>
+                    </div>
+
+                    <div class="filling-detail-card">
+                        <span class="caption">Архитектура слоёв</span>
+                        <div class="filling-layers" id="filling-layers"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Особые события — Navy Inverse Color Block -->
+        <section class="container page-section" data-reveal>
+            <div class="color-block-section color-block-section--navy">
+                <div class="section-header">
+                    <div class="section-header-copy">
+                        <span class="eyebrow">04 · События и масштабы</span>
+                        <h2 class="display-lg">Многоярусные торты для особых вечеров</h2>
+                        <p class="subhead">
+                            Свадебные банкеты, презентации брендов и камерные ужины — рассчитываем порции до грамма и доставляем в спецтранспорте.
+                        </p>
+                    </div>
+                    <a href="#order-section" class="button-icon-circular-inverse" aria-label="Перейти к форме заказа">→</a>
+                </div>
+
+                <div class="navy-showcase-grid">
+                    <div class="navy-feature-card">
+                        <span class="caption">01 · От 3 до 12 кг</span>
+                        <h3 class="headline">Устойчивая конструкция</h3>
+                        <p class="body-sm">Скрытые каркасы и охлаждённая логистика сохраняют идеальную геометрию даже в 4-ярусном торте.</p>
+                    </div>
+                    <div class="navy-feature-card">
+                        <span class="caption">02 · Персонализация</span>
+                        <h3 class="headline">Фирменные оттенки</h3>
+                        <p class="body-sm">Подбираем точный оттенок крема и минималистичный декор под палитру вашего мероприятия.</p>
+                    </div>
+                    <div class="navy-feature-card">
+                        <span class="caption">03 · Тайминг</span>
+                        <h3 class="headline">Доставка к подаче</h3>
+                        <p class="body-sm">Привозим десерт в согласованное 30-минутное окно и передаём инструкции площадке.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Banner Lilac + Single Magenta CTA on White Canvas -->
+        <section class="container page-section" data-reveal>
+            <div class="promo-banner-lilac">
+                <div class="promo-banner-text">
+                    <span class="caption">Дегустационный бокс</span>
+                    <span class="headline">Попробуйте 4 фирменные начинки в мини-формате перед большим заказом</span>
+                </div>
+                <a href="#order-section" class="button-magenta-promo">Забронировать бокс</a>
+            </div>
+        </section>
+
+        <!-- 05. Отзывы — Pink Color Block -->
+        <section id="reviews-section" class="container page-section" data-reveal>
+            <div class="color-block-section color-block-section--pink">
+                <div class="section-header">
+                    <div class="section-header-copy">
+                        <span class="eyebrow">05 · Отзывы</span>
+                        <h2 class="display-lg">Что говорят заказчики</h2>
+                    </div>
+                </div>
+
+                <div class="reviews-grid" id="reviews-grid">
+                    <article class="review-card is-highlighted">
+                        <p class="body-lg">
+                            «Крутили 3D-торт всей семьёй перед тем, как выбрать фисташковый мусс. Вживую оттенки и ягоды совпали один в один, а крем оказался невероятно лёгким».
+                        </p>
+                        <div class="review-meta">
+                            <div>
+                                <div class="body-sm" style="font-weight: 540;">Анна Морозова</div>
+                                <div class="caption">День рождения · 2.4 кг</div>
+                            </div>
+                            <span class="caption">5.0 ★</span>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <p class="body-lg">
+                            «Заказывали трёхъярусный торт на годовщину студии. Понравилось, что нет приторности и толстой мастики — только нежный крем и свежая малина».
+                        </p>
+                        <div class="review-meta">
+                            <div>
+                                <div class="body-sm" style="font-weight: 540;">Дмитрий Соколов</div>
+                                <div class="caption">Корпоратив · 5.0 кг</div>
+                            </div>
+                            <span class="caption">5.0 ★</span>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <p class="body-lg">
+                            «Очень выручила срочная доставка за сутки. Лавандово-черничная начинка с лёгкой кислинкой — гости сразу попросили контакты кондитерской».
+                        </p>
+                        <div class="review-meta">
+                            <div>
+                                <div class="body-sm" style="font-weight: 540;">Екатерина Белова</div>
+                                <div class="caption">Свадебный ужин · 3.5 кг</div>
+                            </div>
+                            <span class="caption">5.0 ★</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. Форма заказа — Lime Color Block -->
+        <section id="order-section" class="container page-section" data-reveal>
+            <div class="color-block-section color-block-section--lime">
+                <div class="order-layout">
+                    <div class="section-header-copy">
+                        <span class="eyebrow">06 · Индивидуальный заказ</span>
+                        <h2 class="display-lg">Соберём торт под ваш праздник</h2>
+                        <p class="subhead">
+                            Оставьте заявку на персональный дизайн, вес и дату. Шеф-кондитер подтвердит детали, рассчитает порции и подготовит 3D-превью.
+                        </p>
+                        <div class="feature-illustration-tile" style="background-color: var(--color-canvas); margin-top: 16px;">
+                            <span class="caption">График цеха</span>
+                            <p class="body-text">Принимаем заказы ежедневно с 09:00 до 21:00. Доставка по городу в охлаждённом транспорте.</p>
+                        </div>
+                    </div>
+
+                    <div class="order-form-card">
+                        <h3 class="headline" style="margin-bottom: 20px;">Заявка на торт</h3>
+                        <form id="custom-order-form" class="product-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="order-name">Ваше имя</label>
+                                    <input type="text" id="order-name" required placeholder="Алина">
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-phone">Телефон</label>
+                                    <input type="tel" id="order-phone" required placeholder="+7 (999) 123-45-67">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="order-date">Дата события</label>
+                                    <input type="date" id="order-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-weight">Вес торта (кг)</label>
+                                    <input type="number" id="order-weight" min="1" max="20" step="0.5" value="2" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-filling">Начинка и палитра</label>
+                                <select id="order-filling" class="form-select">
+                                    <option value="Клубника и базилик">Клубника и базилик (Розовая глазурь)</option>
+                                    <option value="Фисташка и малина">Фисташка и малина (Мятно-лаймовая глазурь)</option>
+                                    <option value="Лаванда и черника">Лаванда и черника (Сиреневая глазурь)</option>
+                                    <option value="Персик и маракуйя">Персик и маракуйя (Коралловая глазурь)</option>
+                                    <option value="Дегустационный бокс">Дегустационный бокс (4 начинки)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-notes">Пожелания по надписи или декору</label>
+                                <input type="text" id="order-notes" placeholder="Минимум декора, свежие ягоды, пастельный крем">
+                            </div>
+
+                            <button type="submit" class="button-primary">Отправить заявку на расчёт</button>
+                            <div id="custom-order-status" class="form-status hidden"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Editorial Monochrome Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <div class="footer-wordmark">SweetShop</div>
+                <p class="body-sm">
+                    Авторская кондитерская с интерактивной 3D-витриной. Натуральные десерты под заказ.
+                </p>
+                <span class="caption">Ежедневно · 09:00 — 21:00</span>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Витрина</h4>
+                <a href="#catalog-section" class="footer-link">Готовые торты</a>
+                <a href="/catalog.html" class="footer-link">Все категории</a>
+                <a href="/favorites.html" class="footer-link">Избранные десерты</a>
+                <a href="#fillings-section" class="footer-link">Карта начинок</a>
+                <a href="#order-section" class="footer-link">Индивидуальный 3D-заказ</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Кондитерская</h4>
+                <a href="#about-section" class="footer-link">О философии</a>
+                <a href="#reviews-section" class="footer-link">Отзывы гостей</a>
+                <a href="#order-section" class="footer-link">Дегустационный бокс</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-col-title">Аккаунт</h4>
+                <a href="/auth.html" class="footer-link">Войти или зарегистрироваться</a>
+                <a href="/profile.html" class="footer-link">Личный кабинет и заказы</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="caption">© 2026 SweetShop 3D · Все права защищены</span>
+            <span class="caption">Monochrome Editorial · Pastel Blocks</span>
+        </div>
+    </footer>
+
+    <script type="module" src="./src/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог десертов — SweetShop 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="container top-nav-inner">
+            <a href="/index.html" class="brand-wordmark">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>SweetShop</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Навигация">
+                <a href="/index.html" class="nav-link">3D-Витрина</a>
+                <a href="/catalog.html" class="nav-link active">Каталог</a>
+                <a href="/profile.html" class="nav-link">Мои заказы</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form id="global-search-form" class="search-bar">
+                    <input type="text" id="global-search-input" placeholder="Поиск десерта...">
+                    <button type="submit" aria-label="Найти">→</button>
+                </form>
+                <a href="/favorites.html" class="nav-favorites-link" aria-label="Избранные десерты">
+                    <span class="nav-favorites-heart" aria-hidden="true">♥</span>
+                    <span class="nav-favorites-label">Избранное</span>
+                    <span class="fav-count-pill" data-favorites-count>0</span>
+                </a>
+                <a id="user-badge" href="/profile.html" class="user-badge">Профиль</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <div class="subpage-hero">
+            <span class="eyebrow">Все направления</span>
+            <h1 class="display-lg">Каталог десертов</h1>
+        </div>
+
+        <div id="categories-grid" class="categories-tiles-grid"></div>
+    </main>
+
+    <script type="module" src="./src/pages/catalog.js"></script>
+</body>
+</html>

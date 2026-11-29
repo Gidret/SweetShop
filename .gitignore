@@ -1,0 +1,31 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Uploaded 3D models
+uploads/*.glb
+uploads/*.gltf
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Go build & test artifacts
+vendor/
+/server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+coverage.out
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
