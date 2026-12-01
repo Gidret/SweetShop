@@ -22,6 +22,9 @@ vendor/
 *.test
 coverage.out
 
+#SQL
+backup.sql
+
 # IDE & OS
 .idea/
 .vscode/

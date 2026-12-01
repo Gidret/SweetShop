@@ -1,0 +1,6 @@
+.git
+.github
+.env
+uploads/*
+frontend/node_modules
+backup.sql

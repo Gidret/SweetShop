@@ -20,8 +20,9 @@
 ## Стек технологий
 
 - **Backend:** Go `1.27`, [Gin](https://github.com/gin-gonic/gin), [GORM](https://gorm.io/) + MySQL driver, `golang-jwt/jwt/v5`, `golang.org/x/crypto/bcrypt`, `gin-contrib/cors`.
-- **Frontend:** Vanilla JavaScript (ES Modules), HTML5, CSS3, [Vite 8](https://vite.dev/), [Three.js](https://threejs.org/).
-- **Database:** MySQL 8+.
+- **Frontend:** Vanilla JavaScript (ES Modules), HTML5, CSS3, [Vite 8](https://vite.dev/), [Three.js](https://threejs.org/), Nginx.
+- **Database:** MySQL 8.0.
+- **Deploy:** Docker & Docker Compose.
 
 ---
 
@@ -55,45 +56,96 @@ sweetshop/
 │       ├── styles/                   # Таблица стилей дизайн-системы
 │       └── utils/                    # Санитизация (XSS) и форматирование
 ├── uploads/                          # Директория загруженных .glb/.gltf моделей
+├── Dockerfile                        # Multi-stage сборка Go-бэкенда
+├── Dockerfile.frontend               # Сборка Vite-фронтенда и раздача через Nginx
+├── docker-compose.yml                # Оркестрация контейнеров (MySQL + Go + Nginx)
+├── nginx.conf                        # Конфигурация Nginx и проксирование /api и /uploads
 ├── .env.example                      # Шаблон переменных окружения
+├── .dockerignore
 ├── .gitignore
-├── DESIGN-figma.md                   # Спецификация дизайн-системы
 ├── go.mod
 └── go.sum
 ```
 
 ---
 
-## Требования
+## Запуск через Docker (Рекомендуемый способ)
 
-- **Go** `1.27+` (согласно `go.mod`)
-- **Node.js** `20+` и **npm**
-- **MySQL** `8.0+`
+Для запуска не нужно устанавливать Go, Node.js или MySQL локально — достаточно **Docker** и **Docker Compose**.
 
----
+### 1. Клонируйте репозиторий
 
-## Быстрый старт
-
-### 1. Клонирование и настройка базы данных
-
-Создайте базу данных и пользователя в MySQL:
-
-```sql
-CREATE DATABASE sweetshop_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'sweet_user'@'localhost' IDENTIFIED BY 'your_strong_password';
-GRANT ALL PRIVILEGES ON sweetshop_db.* TO 'sweet_user'@'localhost';
-FLUSH PRIVILEGES;
+```bash
+git clone https://github.com/Gidret/SweetShop.git
+cd sweetshop
 ```
 
-### 2. Настройка переменных окружения
+### 2. Настройте переменные окружения
 
-Скопируйте шаблон `.env.example` в `.env` в корне репозитория и заполните своими значениями:
+Скопируйте `.env.example` в `.env`:
 
 ```bash
 cp .env.example .env
 ```
 
-Сгенерируйте криптостойкий `JWT_SECRET` (например, `openssl rand -hex 32`) и задайте `DB_DSN` и `ADMIN_PASSWORD`.
+Откройте `.env` и укажите настройки для Docker-сети (хост базы данных должен быть `db`, а в `CORS_ORIGINS` должен быть разрешён `http://localhost:8080`):
+
+```env
+APP_ENV=development
+COOKIE_SECURE=false
+PORT=8080
+JWT_SECRET=замените_на_случайную_строку_длиной_от_32_символов
+DB_DSN=sweet_user:sweet_password@tcp(db:3306)/sweetshop_db?charset=utf8mb4&parseTime=True&loc=Local
+ADMIN_PASSWORD=StrongAdminPass!2026
+CORS_ORIGINS=http://localhost:8080
+UPLOAD_DIR=uploads
+```
+
+> Сгенерировать надёжный `JWT_SECRET` можно командой: `openssl rand -hex 32`.
+
+### 3. Соберите и запустите контейнеры
+
+```bash
+docker compose up -d --build
+```
+
+Docker автоматически поднимет базу данных MySQL 8.0, соберёт Go-бэкенд и Vite-фронтенд, настроит Nginx и выполнит автомиграции с начальным наполнением товаров и аккаунтом администратора (`login: YaRcOO`, `email: admin@sweet.ru`).
+
+После запуска проект будет доступен в браузере по адресу: **`http://localhost:8080`**
+
+### Управление контейнерами
+
+- **Просмотр логов:** `docker compose logs -f`
+- **Остановка проекта:** `docker compose down`
+- **Полная очистка (включая том с БД):** `docker compose down -v`
+- **Пересборка после изменений в коде:** `docker compose up -d --build`
+
+---
+
+## Локальный запуск (без Docker)
+
+### Требования
+
+- **Go** `1.27+`
+- **Node.js** `20+` и **npm**
+- **MySQL** `8.0+`
+
+### 1. Настройка базы данных
+
+Создайте базу данных и пользователя в MySQL:
+
+```sql
+CREATE DATABASE sweetshop_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'sweet_user'@'localhost' IDENTIFIED BY 'sweet_password';
+GRANT ALL PRIVILEGES ON sweetshop_db.* TO 'sweet_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+### 2. Настройка `.env`
+
+```bash
+cp .env.example .env
+```
 
 | Переменная | Назначение | Пример |
 |---|---|---|
@@ -101,31 +153,20 @@ cp .env.example .env
 | `COOKIE_SECURE` | Флаг `Secure` для cookie (`true` для HTTPS) | `false` |
 | `PORT` | Порт Go-сервера | `8080` |
 | `JWT_SECRET` | Секрет подписи JWT (в production минимум 32 символа) | `<64 hex chars>` |
-| `DB_DSN` | Строка подключения MySQL | `sweet_user:pass@tcp(127.0.0.1:3306)/sweetshop_db?charset=utf8mb4&parseTime=True&loc=Local` |
-| `ADMIN_PASSWORD` | Пароль первичного админа (минимум 8 символов, создаётся при пустой таблице `users`) | `StrongAdminPass!2026` |
-| `CORS_ORIGINS` | Разрешённые origin через запятую | `http://localhost:3000,http://localhost:5173` |
+| `DB_DSN` | Строка подключения MySQL | `sweet_user:sweet_password@tcp(127.0.0.1:3306)/sweetshop_db?charset=utf8mb4&parseTime=True&loc=Local` |
+| `ADMIN_PASSWORD` | Пароль первичного админа (минимум 8 символов) | `StrongAdminPass!2026` |
+| `CORS_ORIGINS` | Разрешённые origin через запятую | `http://localhost:5173,http://localhost:8080` |
 | `UPLOAD_DIR` | Папка для сохранения 3D-моделей | `uploads` |
 
-> При первом запуске на пустой БД автоматически создадутся таблицы, стартовая витрина десертов и аккаунт администратора (`login: YaRcOO`, `email: admin@sweet.ru`) с паролем из `ADMIN_PASSWORD`.
-
 ### 3. Запуск Backend (Go)
-
-Из корня проекта:
 
 ```bash
 go run ./cmd/server
 ```
 
-Либо из папки `cmd/server`:
-
-```bash
-cd cmd/server
-go run .
-```
-
 Сервер запустится на `http://localhost:8080`.
 
-### 4. Установка зависимостей и запуск Frontend (Vite)
+### 4. Запуск Frontend (Vite)
 
 В отдельном терминале:
 
@@ -135,18 +176,17 @@ npm install
 npm run dev
 ```
 
-Фронтенд откроется на `http://localhost:5173` (запросы `/api` и `/uploads` автоматически проксируются на `http://localhost:8080`).
+Фронтенд откроется на `http://localhost:5173` (запросы `/api` и `/uploads` проксируются на `:8080`).
 
 ---
 
-## Сборка и тестирование
+## Тестирование
 
 ### Backend
 
 ```bash
 go vet ./...
 go test -v ./...
-go build -o server ./cmd/server
 ```
 
 ### Frontend
@@ -154,10 +194,7 @@ go build -o server ./cmd/server
 ```bash
 cd frontend
 npm test
-npm run build
 ```
-
-Готовая статика будет собрана в `frontend/dist/`.
 
 ---
 
@@ -193,4 +230,4 @@ npm run build
 - **Rate Limiting** на `/api/login`, `/api/register` и `/api/upload`.
 - Валидация бинарного заголовка `glTF` (для `.glb`) и JSON-структуры (для `.gltf`) при загрузке, строгий MIME при раздаче `/uploads`.
 - Экранирование HTML (`escapeHtml`), проверка URL-схем (`http:`, `https:`, `/...`) на фронтенде и бэкенде.
-- Заголовки безопасности: строгий `Content-Security-Policy` (без `'unsafe-eval'` и `'unsafe-inline'` для скриптов), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Strict-Transport-Security` (для HTTPS/production).
+- Заголовки безопасности: строгий `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Strict-Transport-Security` (для HTTPS/production).
