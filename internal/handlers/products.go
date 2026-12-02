@@ -21,12 +21,15 @@ import (
 	"gorm.io/gorm"
 )
 
-const maxUploadSize = 50 << 20 // 50 MB
+const (
+	maxUploadSize     = 50 << 20 // 50 MiB
+	maxUploadBodySize = maxUploadSize + (1 << 20)
+)
 
 // UploadModelHandler handles POST /api/upload with size, extension, and magic-byte/JSON checks.
 func UploadModelHandler(cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxUploadSize)
+		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxUploadBodySize)
 
 		fileHeader, err := c.FormFile("model")
 		if err != nil {
